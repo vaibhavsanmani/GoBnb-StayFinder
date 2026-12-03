@@ -144,3 +144,13 @@ body{
 .dropdown-menu {
   z-index: 9999;
 }
+
+/* Global responsive safety */
+html, body { max-width: 100%; }
+body { overflow-x: hidden; }
+img, video { max-width: 100%; }
+
+@media (max-width: 575.98px) {
+    .navbar { min-height:64px; }
+    .f-info { height:auto; min-height:8rem; padding:16px 8px; }
+}
