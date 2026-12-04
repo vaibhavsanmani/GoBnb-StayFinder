@@ -22,41 +22,40 @@
 
 /* FOOTER */
 .footer{
+    width: 100%;
     background:#1c1c1e;
     color:#e5e5ea;
     padding:50px 20px 20px;
     border-radius:25px 25px 0 0;
     margin-top:60px;
 }
-
-/* CONTAINER */
+.footer *{ box-sizing:border-box; }
 .footer-container{
+    max-width:1200px;
+    margin:auto;
     display:grid;
     grid-template-columns:1.2fr 2fr 1fr;
     gap:30px;
     align-items:flex-start;
 }
-
-/* LEFT */
 .footer-left h2{
     font-size:24px;
     color:#fff;
     margin-bottom:10px;
 }
 .footer-left p{
+    max-width:300px;
     font-size:14px;
     color:#a1a1a6;
     line-height:1.6;
 }
-
-/* LINKS */
 .footer-links{
-    display:flex;
-    justify-content:space-between;
+    display:grid;
+    grid-template-columns:repeat(3, minmax(0, 1fr));
     gap:20px;
-    flex-wrap:wrap;
 }
-.footer-links h4{
+.footer-links h4,
+.footer-socials h4{
     margin-bottom:10px;
     font-size:14px;
     color:#fff;
@@ -73,13 +72,10 @@
     color:#fff;
     transform:translateX(3px);
 }
-
-/* SOCIAL */
-.footer-socials h4{
-    margin-bottom:10px;
-}
+.footer-socials{text-align:right;}
 .icons{
     display:flex;
+    justify-content:flex-end;
     gap:15px;
 }
 .icons i{
@@ -92,12 +88,11 @@
     color:#fff;
     transform:scale(1.2);
 }
-
-/* BOTTOM */
 .footer-bottom{
+    max-width:1200px;
+    margin:30px auto 0;
     text-align:center;
     border-top:1px solid #3a3a3c;
-    margin-top:30px;
     padding-top:15px;
     font-size:12px;
     color:#8e8e93;
@@ -106,52 +101,64 @@
 /* TABLET */
 @media(max-width:992px){
     .footer-container{
-        grid-template-columns:1fr 1fr;
+        grid-template-columns:1fr 1.8fr;
     }
     .footer-socials{
-        grid-column:span 2;
+        grid-column:1 / -1;
         text-align:center;
     }
-    .icons{
-        justify-content:center;
-    }
+    .icons{ justify-content:center; }
 }
 
 
 /* MOBILE */
 @media(max-width:576px){
     .footer{
-        padding:40px 15px 15px;
+        margin-top:40px;
+        padding:32px 16px 16px;
+        border-radius:18px 18px 0 0;
     }
-
     .footer-container{
         grid-template-columns:1fr;
+        gap:24px;
         text-align:center;
     }
-
+    .footer-left p{
+        max-width:none;
+        padding:0 8px;
+        font-size:13px;
+    }
     .footer-links{
-        flex-direction:column;
-        align-items:center;
+        grid-template-columns:repeat(2, minmax(0, 1fr));
         width:100%;
+        row-gap:18px;
     }
-
-    .footer-links div{
-        width:100%;
-        text-align:center;
-        margin-bottom:15px;
+    .footer-links div:last-child{
+        grid-column:1 / -1;
     }
-
     .footer-links a{
+        min-height:28px;
+        display:inline-flex;
+        align-items:center;
+        justify-content:center;
         font-size:14px;
     }
-
-    .icons{
-        justify-content:center;
+    .footer-socials{
+        grid-column:auto;
     }
+    .footer-bottom{
+        margin-top:24px;
+        padding:14px 8px 0;
+        line-height:1.5;
+    }
+}
 
-    .footer-left p{
-        font-size:13px;
-        padding:0 10px;
+@media(max-width:360px){
+    .footer-links{
+        grid-template-columns:1fr;
+    }
+    .footer-links div:last-child{
+        grid-column:auto;
     }
 }
 </style>
@@ -161,16 +168,12 @@
 
 <footer class="footer">
     <div class="footer-container">
-
-        <!-- LEFT -->
         <div class="footer-left">
             <h2>GoBnb</h2>
             <p>Find your perfect stay anywhere in the world with comfort and trust.</p>
         </div>
 
-        <!-- LINKS -->
         <div class="footer-links">
-
             <div>
                 <h4>Company</h4>
                 <a href="/about">About</a>
@@ -190,22 +193,18 @@
                 <a href="/privacy">Privacy</a>
                 <a href="/terms">Terms</a>
             </div>
-
         </div>
 
-        <!-- SOCIAL -->
         <div class="footer-socials">
             <h4>Follow us</h4>
-            <div class="icons">
-                <i class="fa-brands fa-facebook"></i>
-                <i class="fa-brands fa-instagram"></i>
-                <i class="fa-brands fa-linkedin"></i>
+            <div class="icons" aria-label="Social media links">
+                <i class="fa-brands fa-facebook" aria-label="Facebook"></i>
+                <i class="fa-brands fa-instagram" aria-label="Instagram"></i>
+                <i class="fa-brands fa-linkedin" aria-label="LinkedIn"></i>
             </div>
         </div>
-
     </div>
 
-    <!-- BOTTOM -->
     <div class="footer-bottom">
         <p>© 2026 GoBnb Private Limited. All rights reserved.</p>
     </div>
